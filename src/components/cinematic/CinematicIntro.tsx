@@ -40,12 +40,15 @@ export function CinematicIntro({
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       canvas?.__setSequenceProgress?.(0);
-      const beats = gsap.utils.toArray<HTMLElement>(".cinematic-beat");
+      const beats = gsap.utils.toArray<HTMLElement>(".cinematic-beat", section);
       beats.forEach((beat, index) => gsap.set(beat, { autoAlpha: index === 0 ? 1 : 0 }));
       return;
     }
 
     const wordmark = section.querySelector<HTMLElement>(".cinematic-intro__wordmark");
+    const beats = gsap.utils.toArray<HTMLElement>(".cinematic-beat", section);
+    const thresholds = [0.16, 0.32, 0.44, 0.64, 0.82];
+    let activeBeatIndex = -1;
     const entrance = gsap.timeline();
     if (wordmark && canvas) {
       entrance
@@ -69,7 +72,7 @@ export function CinematicIntro({
     const trigger = ScrollTrigger.create({
       trigger: sectionRef.current,
       start: "top top",
-      end: "bottom bottom",
+      end: "bottom top",
       scrub: 0.6,
       pin: canvasWrapRef.current,
       pinSpacing: false,
@@ -101,23 +104,24 @@ export function CinematicIntro({
             : (self.progress - (start[0] as number)) / ((end[0] as number) - (start[0] as number));
         const startRgb = gsap.utils.interpolate(start[1] as string, end[1] as string, localProgress);
         gsap.set(canvasWrapRef.current, { backgroundColor: startRgb });
-        const beats = gsap.utils.toArray<HTMLElement>(".cinematic-beat");
-        const thresholds = [0.16, 0.32, 0.48, 0.64, 0.82];
-        let activeIndex = -1;
+        let nextBeatIndex = -1;
         thresholds.forEach((threshold, index) => {
-          if (self.progress >= threshold) activeIndex = index;
+          if (self.progress >= threshold) nextBeatIndex = index;
         });
-        beats.forEach((beat, index) => {
-          const active = index === activeIndex;
-          beat.classList.toggle("is-active", active);
-          gsap.to(beat, {
-            autoAlpha: active ? 1 : 0,
-            y: active ? 0 : 18,
-            duration: 0.35,
-            overwrite: true,
-            ease: "power2.out",
+        if (nextBeatIndex !== activeBeatIndex) {
+          activeBeatIndex = nextBeatIndex;
+          beats.forEach((beat, index) => {
+            const active = index === activeBeatIndex;
+            beat.classList.toggle("is-active", active);
+            gsap.to(beat, {
+              autoAlpha: active ? 1 : 0,
+              y: active ? 0 : 18,
+              duration: 0.35,
+              overwrite: true,
+              ease: "power2.out",
+            });
           });
-        });
+        }
       },
     });
 
@@ -138,6 +142,7 @@ export function CinematicIntro({
     return () => {
       entrance.kill();
       trigger.kill();
+      gsap.killTweensOf(beats);
       ScrollTrigger.getAll().forEach((item) => {
         if (item.trigger === section) item.kill();
       });

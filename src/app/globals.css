@@ -131,7 +131,7 @@ img { object-fit: contain; }
 .cinematic-beat--bean h2, .cinematic-beat--transform h2, .cinematic-beat--ritual h2, .cinematic-beat--pour h2 { color: var(--gold); background: var(--kahava-gold-gradient); background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1px rgba(255,232,152,.35); filter: drop-shadow(0 3px 0 #70400d) drop-shadow(0 12px 12px rgba(0,0,0,.4)); }
 .cinematic-beat--bean h2 { font-size: clamp(64px, 8.4vw, 132px); }
 .cinematic-beat--ritual h2 { font-size: clamp(64px, 8.4vw, 132px); }
-.cinematic-beat--transform { inset: 0; display: flex; align-items: center; justify-content: center; max-width: none; text-align: center; }
+.cinematic-beat--transform { inset: 0; display: flex; align-items: center; justify-content: flex-end; max-width: none; text-align: right; }
 .cinematic-beat--transform h2 { width: 90%; max-width: 1100px; font-size: clamp(72px, 8vw, 132px); }
 .cinematic-beat--ritual { left: 6%; top: 18%; }
 .cinematic-beat--pour { right: 8%; bottom: 13%; text-align: right; }
@@ -540,7 +540,7 @@ img { object-fit: contain; }
   .cinematic-beat--bean { left: 0; top: auto; bottom: 26%; }
   .cinematic-beat--bean h2 { font-size: clamp(42px,10vw,78px); }
   .cinematic-beat--ritual h2 { font-size: clamp(42px,10vw,78px); }
-  .cinematic-beat--transform { inset: 0; width: auto; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .cinematic-beat--transform { inset: 0; width: auto; display: flex; align-items: center; justify-content: flex-end; text-align: right; }
   .cinematic-beat--transform h2 { position: relative; top: -15vh; width: 90%; max-width: none; font-size: clamp(40px,9vw,72px); }
   .cinematic-beat--ritual { left: 0; top: 25%; }
   .cinematic-beat--pour { right: 12px; bottom: 33%; }
