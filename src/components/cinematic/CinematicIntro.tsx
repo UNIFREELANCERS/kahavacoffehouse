@@ -47,7 +47,7 @@ export function CinematicIntro({
 
     const wordmark = section.querySelector<HTMLElement>(".cinematic-intro__wordmark");
     const beats = gsap.utils.toArray<HTMLElement>(".cinematic-beat", section);
-    const thresholds = [0.16, 0.32, 0.44, 0.64, 0.82];
+    const thresholds = [0.16, 0.32, 0.42, 0.52, 0.64, 0.82];
     let activeBeatIndex = -1;
     const entrance = gsap.timeline();
     if (wordmark && canvas) {
@@ -166,6 +166,9 @@ export function CinematicIntro({
             </div>
             <div className="cinematic-beat cinematic-beat--transform">
               <h2>Texture becomes<br />expression.</h2>
+            </div>
+            <div className="cinematic-beat cinematic-beat--craft">
+              <h2>Crafted with care.<br />Savored slowly.</h2>
             </div>
             <div className="cinematic-beat cinematic-beat--ritual">
               <h2>Measured.<br />Precise. Quiet.</h2>
