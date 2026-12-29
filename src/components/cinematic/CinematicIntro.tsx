@@ -163,6 +163,7 @@ export function CinematicIntro({
           <div className="cinematic-beats" aria-hidden="true">
             <div className="cinematic-beat cinematic-beat--bean">
               <h2>Character<br />begins here.</h2>
+              <h2 className="cinematic-beat__aside">Every cup begins<br />with a story.</h2>
             </div>
             <div className="cinematic-beat cinematic-beat--transform">
               <h2>Texture becomes<br />expression.</h2>
