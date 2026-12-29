@@ -54,8 +54,8 @@ export function CinematicIntro({
       entrance
         .fromTo(
           wordmark,
-          { y: -window.innerHeight, autoAlpha: 0, scaleY: 1.08 },
-          { y: 0, autoAlpha: 1, scaleY: 0.88, duration: 0.62, ease: "power4.in" },
+          { y: -window.innerHeight, scaleY: 1.08 },
+          { y: 0, scaleY: 0.88, duration: 0.62, ease: "power4.in" },
         )
         .to(wordmark, { y: -18, scaleY: 1.03, duration: 0.13, ease: "power2.out" })
         .to(wordmark, { y: 0, scaleY: 1, duration: 0.28, ease: "bounce.out" })
@@ -162,7 +162,6 @@ export function CinematicIntro({
         {ready && (
           <div className="cinematic-beats" aria-hidden="true">
             <div className="cinematic-beat cinematic-beat--bean">
-              <h2>Character<br />begins here.</h2>
               <h2 className="cinematic-beat__aside">Every cup begins<br />with a story.</h2>
             </div>
             <div className="cinematic-beat cinematic-beat--transform">

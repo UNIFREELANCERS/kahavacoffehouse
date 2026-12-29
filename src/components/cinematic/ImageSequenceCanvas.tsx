@@ -290,8 +290,8 @@ export function ImageSequenceCanvas({ frameCount, startFrame, onFirstFrameReady,
         const drawWidth = baseImage.naturalWidth * scale;
         const drawHeight = baseImage.naturalHeight * scale;
         const horizontalShift = compact
-          ? -width * (0.06 * transformFocus + 0.12 * pourFocus)
-          : width * (0.05 * beanFocus - 0.025 * transformFocus - 0.04 * pourFocus);
+          ? -width * (0.12 * beanFocus + 0.06 * transformFocus + 0.12 * pourFocus)
+          : width * (-0.16 * beanFocus - 0.025 * transformFocus - 0.04 * pourFocus);
         const centeredX = (width - drawWidth) / 2 + horizontalShift;
         const centeredY = (height - drawHeight) / 2 - (compact ? height * 0.18 * beanFocus : 0);
         const focusedX = compact && bounds
@@ -318,7 +318,7 @@ export function ImageSequenceCanvas({ frameCount, startFrame, onFirstFrameReady,
               compactPadding - bounds.x * scale,
               Math.min(width - compactPadding - (bounds.x + bounds.width) * scale, preferredX),
             )
-          : Math.min(Math.max(0, preferredX), width - drawWidth);
+            : Math.min(Math.max(-width * 0.06 * beanFocus, preferredX), width - drawWidth);
         const y = compact && bounds
           ? Math.max(
               compactPadding - bounds.y * scale,
